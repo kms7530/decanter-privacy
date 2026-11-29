@@ -104,14 +104,14 @@ The Developer collects **no personal information from general users** during ord
 |---|---|---|
 | Connection details: connection name, server URL, server ID, server certificate / encryption-key fingerprints | App-private storage on the device  | Keep the connection; verify the server's identity (pinning) |
 | Server access token (entered by you, or issued by exchanging a claim code) | Device Keychain | Authenticate to your server |
-| Last selected server name and workspace IDs | Device 앱 설정 저장소 | Restore your place on relaunch |
+| Last selected server name and workspace IDs | Device app settings storage | Restore your place on relaunch |
 | Document content, search queries, chat messages, graph data | Your connected server (the App handles them in memory to display them) | Reading, search, chat, graph |
 | Device label "Decanter iOS" | Your server (sent as the token name when a claim code is exchanged) | Tell devices apart in the server's token list |
 
 - The App does not access contacts, location, photos, camera, microphone, advertising identifier (IDFA) or device-unique identifiers.
 - The only permission it requests is **Local Network** (to reach your server on the same Wi-Fi or over Tailscale). The prompt text is: "Decanter connects to your Decanter server on your local network or over Tailscale."
 - Opened document content is held only in memory while the App runs (up to 20 items / 64 MB) and is not written to disk.
-- Chat drafts, messages and tokens are designed not to be logged or written to 앱 설정 저장소.
+- Chat drafts, messages and tokens are designed not to be logged or written to app settings storage.
 - Network sessions are non-persistent; the App uses no cookies and no HTTP cache.
 
 ## 3. Your connected server and external model providers
@@ -127,8 +127,8 @@ Before using an external model provider, the App asks for your explicit consent 
 - Connection details, tokens and last-selected IDs stay on the device **until you delete them**.
 - **How to delete**
   - In the App's Settings, choose "Remove connection": the saved connection, its **token in the Keychain, and the last-selected workspace record are deleted from the device**. Documents on the server are untouched, and you can add the server again later. 
-  - Deleting the App removes everything the App stored in its own container (connection details, 앱 설정 저장소). Keychain items may survive app deletion depending on iOS behavior, so we recommend removing connections in Settings first.
-  - The connection file  is stored in an app area that is not excluded from backup, so it may be included in your iCloud or device backups. Tokens are 기기 전용 Keychain items and are not restored to other devices.
+  - Deleting the App removes everything the App stored in its own container (connection details, app settings storage). Keychain items may survive app deletion depending on iOS behavior, so we recommend removing connections in Settings first.
+  - The connection file is stored in an app area that is not excluded from backup, so it may be included in your iCloud or device backups. Tokens are device-only Keychain items and are not restored to other devices.
   - Documents and chats already on the server, and tokens issued by the server, must be removed or revoked with the server operator.
 - Contact the Developer to request deletion of information sent in a support request or report.
 
@@ -144,7 +144,7 @@ Before using an external model provider, the App asks for your explicit consent 
 - **In transit**: HTTPS is recommended. The App accepts plain HTTP only for local-network ranges (10.x, 172.16–31.x, 192.168.x, *.local), Tailscale (100.x, *.ts.net) and localhost (any other address requires HTTPS). The App declares no additional App Transport Security exceptions. Addresses with user info, query or fragment are rejected.
 - **Server identity**: on first connection you confirm the server's certificate and encryption-identity fingerprints; later connections are blocked if the fingerprint differs (certificate pinning). Redirects are not followed.
 - **End-to-end encryption (E2EE)**: on connections where the server provides an identity key and you have confirmed its fingerprint, requests and responses go through a tunnel using X25519 key agreement, HKDF-SHA256 and ChaCha20-Poly1305, so content stays protected even over plain HTTP.
-- **Credential storage**: tokens are stored in the iOS Keychain as 기기 전용 보안 설정 (available after first unlock) and do not sync to other devices, including through iCloud Keychain.
+- **Credential storage**: tokens are stored in the iOS Keychain as a device-only security setting (available after first unlock) and do not sync to other devices, including through iCloud Keychain.
 - Server-side, tokens are stored as hashes and have scoped permissions (read < compute < admin) (server implementation; the server operator's responsibility).
 - No method of transmission over the internet is perfectly secure.
 

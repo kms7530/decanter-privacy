@@ -34,4 +34,4 @@ Support and response reports: [kwak@minseok.me](mailto:kwak@minseok.me)
 
 **How do I report a response?** Use the app’s response reporting feature or email us.
 
-[개인정보 처리방침 / Privacy Policy](./)
+[Privacy Policy](./)
